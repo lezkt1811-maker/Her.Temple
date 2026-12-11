@@ -18,7 +18,7 @@ export const LOOKS = {
   eve:       { skin: SKIN.tan,     hair: "waves",     hairColor: "#2b1a12", robe: "#3f9a55", trim: "#c9f2b0", height: 1.0,  build: 1.0,  extras: ["flowers", "apple"] },
   aequa:     { skin: SKIN.golden,  hair: "bob",       hairColor: "#111014", robe: "#d77fb8", trim: "#ffe0f2", height: 0.98, build: 0.95, extras: ["scales"] },
   lilith:    { skin: SKIN.fair,    hair: "long",      hairColor: "#0d0a10", robe: "#3b1a5a", trim: "#b46cff", height: 1.08, build: 0.95, extras: ["wings"] },
-  medusa:    { skin: SKIN.brown,   hair: "serpents",  hairColor: "#2f8f6a", robe: "#1f7a6a", trim: "#d8c27a", height: 1.04, build: 1.02, extras: ["goldcollar"] },
+  ophira:    { skin: SKIN.brown,   hair: "braids",    hairColor: "#1e1410", robe: "#1f7a6a", trim: "#d8c27a", height: 1.04, build: 1.02, extras: ["goldcollar", "serpentStaff"] },
   artemisia: { skin: SKIN.fair,    hair: "ponytail",  hairColor: "#b5481f", robe: "#b8642e", trim: "#f3d6a6", height: 1.05, build: 0.92, extras: ["bow"] },
   petra:     { skin: SKIN.brown,   hair: "locs",      hairColor: "#3a2c24", robe: "#7d7266", trim: "#cbbfa8", height: 1.06, build: 1.18, extras: ["staff"] },
   nerys:     { skin: SKIN.deep,    hair: "wrap",      hairColor: "#2aa7c9", robe: "#2b8fb3", trim: "#bff0ff", height: 1.01, build: 1.0,  extras: ["jar"] },
@@ -112,29 +112,13 @@ function buildHair(style, color, g) {
       mesh(new THREE.TorusGeometry(0.16, 0.025, 8, 24), mat("#f2c14e", { metal: 0.6, rough: 0.35 }), g, [0, 0.07, 0], [Math.PI / 2 - 0.3, 0, 0]);
       break;
     }
-    case "serpents": {
-      hairCap(g, m);
-      const sm = mat(color, { rough: 0.5 }), eye = mat("#ffd84a", { emissive: "#ffb300", ei: 0.6 });
-      for (let i = 0; i < 11; i++) {
-        const a = (i / 11) * Math.PI * 1.5 + Math.PI * 0.75;
-        const base = new THREE.Vector3(Math.cos(a) * 0.14, 0.08, Math.sin(a) * 0.14 - 0.02);
-        const out = new THREE.Vector3(Math.cos(a), 0, Math.sin(a));
-        // serpents fall like heavy locks, then lift their heads at the tips
-        const drop = 0.18 + (i % 3) * 0.08;
-        const curve = new THREE.CatmullRomCurve3([
-          base,
-          base.clone().addScaledVector(out, 0.1).add(new THREE.Vector3(0, 0.03, 0)),
-          base.clone().addScaledVector(out, 0.15).add(new THREE.Vector3(0, -drop * 0.6, 0)),
-          base.clone().addScaledVector(out, 0.17).add(new THREE.Vector3(0, -drop, 0)),
-          base.clone().addScaledVector(out, 0.25).add(new THREE.Vector3(0, -drop + 0.07, 0)),
-        ]);
-        mesh(new THREE.TubeGeometry(curve, 16, 0.026, 6), sm, g);
-        const tip = curve.getPoint(1);
-        mesh(new THREE.SphereGeometry(0.038, 10, 8), sm, g, [tip.x, tip.y, tip.z], null, [1, 0.8, 1.4]);
-        mesh(new THREE.SphereGeometry(0.009, 6, 4), eye, g, [tip.x + out.x * 0.02, tip.y + 0.02, tip.z + out.z * 0.02]);
+    case "braids":
+      hairCap(g, m, 0.35);
+      for (const x of [-1, 1]) {
+        for (let k = 0; k < 7; k++) mesh(new THREE.SphereGeometry(0.045 - k * 0.002, 10, 8), m, g, [x * 0.15, -0.08 - k * 0.075, 0.03 + Math.min(k, 3) * 0.02], null, [1, 1.2, 1]);
+        mesh(new THREE.SphereGeometry(0.02, 8, 6), mat("#e8c46a", { metal: 0.7, rough: 0.3 }), g, [x * 0.15, -0.62, 0.09]);
       }
       break;
-    }
     case "short":
     default:
       hairCap(g, m, 0.3, 0.176);
@@ -193,6 +177,16 @@ function buildExtras(list, look, r) {
       case "shawl":
         mesh(new THREE.TorusGeometry(0.2, 0.06, 10, 28), mat(look.trim, { rough: 0.95 }), r.body, [0, 1.36, 0], [Math.PI / 2 + 0.15, 0, 0], [1.05, 0.85, 1]);
         break;
+      case "serpentStaff": {
+        mesh(new THREE.CylinderGeometry(0.022, 0.026, 1.9), mat("#5b3b22"), r.handL, [0, -0.2, 0.04]);
+        const pts = [];
+        for (let k = 0; k <= 40; k++) { const t = k / 40, a = t * Math.PI * 7; pts.push(new THREE.Vector3(Math.cos(a) * 0.055, -0.95 + t * 1.65, 0.04 + Math.sin(a) * 0.055)); }
+        const snake = mat("#2f8f6a", { rough: 0.45 });
+        mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 120, 0.022, 6), snake, r.handL);
+        const tip = pts[pts.length - 1];
+        mesh(new THREE.SphereGeometry(0.04, 10, 8), snake, r.handL, [tip.x + 0.03, tip.y + 0.04, tip.z], null, [1.4, 0.8, 1]);
+        break;
+      }
       case "cane":
         mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.95), mat("#5b3b22"), r.handL, [0, -0.42, 0.04]);
         break;
@@ -283,7 +277,7 @@ export function buildWoman(look) {
   r.armL = L.pivot; r.armR = R.pivot; r.handL = L.hand; r.handR = R.hand;
   // hands holding something come forward a little
   if (look.extras?.some((x) => ["flame", "honey", "bell", "apple", "scales"].includes(x))) r.armR.rotation.x = -0.55;
-  if (look.extras?.some((x) => ["cane", "staff"].includes(x))) r.armL.rotation.x = -0.25;
+  if (look.extras?.some((x) => ["cane", "staff", "serpentStaff"].includes(x))) r.armL.rotation.x = -0.25;
   r.restArmL = r.armL.rotation.x; r.restArmR = r.armR.rotation.x;
 
   buildExtras(look.extras || [], look, r);

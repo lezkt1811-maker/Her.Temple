@@ -143,21 +143,21 @@ const HEALERS = [
     keywords: "sovereignty · shadow · reclamation"
   },
   {
-    id: "medusa", seat: 9, name: "Medusa", title: "the Serpent-Crowned",
-    sign: "Ophiuchus", glyph: "⛎︎", dates: "Nov 29 – Dec 17", start: 247.70,
+    id: "ophira", seat: 9, name: "Ophira", title: "the Serpent Healer",
+    sign: "Ophiuchus", glyph: "\u26CE\uFE0E", dates: "Nov 29 – Dec 17", start: 247.70,
     house: 13, houseTheme: "Rebirth Beyond Endings",
     art: "Venom & serpent medicine",
-    tree: "Yew", relic: "Serpent Scale", relicIcon: "🐍", color: "#4fe0b6",
-    fragment: "Serpents coil around a woman's face. Her eyes are carved closed, waiting: “Her blood was two medicines. From the left side, death. From the right side, life. Only she knew which was which.”",
+    tree: "Yew", relic: "Serpent Staff", relicIcon: "🐍", color: "#4fe0b6",
+    fragment: "A woman is carved holding a staff, a serpent coiled around it from root to crown: “When the fever came, the others ran from the snakes. She walked toward them. She learned that the bite which kills can also be the cure, and she carried the serpent's wisdom back to the people.”",
     riddle: {
       q: "The same drop that kills can cure. What decides which one it becomes?",
       options: ["The dose", "The poison", "The serpent"], answer: 0,
       hint: "It is not what you give, but how much."
     },
-    awaken: "Medusa opens her eyes, and you are not turned to stone. You are turned to truth. “What tried to destroy you has become your medicine.”",
+    awaken: "Ophira lifts her staff, and the serpent turns its head to look at you. “Every ending sheds a skin. What tried to destroy you can become your medicine.”",
     gift: "You regenerate. You take what poisoned you and make it a cure.",
-    shadow: "Turning to stone to protect yourself from being hurt again.",
-    keywords: "regeneration · truth · rebirth"
+    shadow: "Shedding skin after skin, never resting in who you've become.",
+    keywords: "regeneration · healing · rebirth"
   },
   {
     id: "artemisia", seat: 10, name: "Artemisia", title: "the Far-Seer",

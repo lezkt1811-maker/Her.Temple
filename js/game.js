@@ -5,6 +5,7 @@
   const byId = Object.fromEntries(HEALERS.map((h) => [h.id, h]));
 
   let state = load();
+  state.awake = state.awake.filter((id) => HEALERS.some((h) => h.id === id)); // drop healers that no longer exist
 
   function load() {
     try { return JSON.parse(localStorage.getItem(STORE)) || { awake: [], finaleSeen: false }; }

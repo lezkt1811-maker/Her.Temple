@@ -7,6 +7,7 @@ const LOOK_STORE = "hertemple.initiate.v1";
 const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; } catch { return d; } };
 const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
 let state = load(STORE, { awake: [], finaleSeen: false });
+state.awake = state.awake.filter((id) => HEALERS.some((h) => h.id === id)); // drop healers that no longer exist
 let myLook = load(LOOK_STORE, null);
 
 const $ = (s) => document.querySelector(s);
