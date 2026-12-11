@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>The Temple | The Ancient Women's Healing Circle</title>
+<meta name="description" content="Walk through the ancient women's temple, wake the 13 healers from stone and relight the Serpent-Bearer's flame.">
+<meta name="theme-color" content="#0b0820">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%230b0820' stroke='%23e8c46a' stroke-width='6'/%3E%3Cpath d='M50 22c-8 14-14 22-14 32a14 14 0 0 0 28 0c0-10-6-18-14-32z' fill='%23e8c46a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/temple.css">
+</head>
+<body class="temple">
+<canvas id="world" aria-label="The ancient women's temple. Tap the floor to walk, tap a woman to speak with her."></canvas>
+
+<div class="hud">
+  <div class="hud-top">
+    <a class="hud-btn" href="index.html" aria-label="Back to the start">←</a>
+    <div class="hud-progress">
+      <span id="count">0 / 13 awakened</span>
+      <div class="progress"><span id="bar"></span></div>
+    </div>
+    <button class="hud-btn" id="lookBtn" aria-label="Change your look">👗</button>
+  </div>
+  <div class="relics hud-relics" id="relics" aria-label="Relics gathered"></div>
+  <div class="hud-bottom">
+    <button class="hud-btn" id="rotL" aria-label="Turn view left">⟲</button>
+    <a class="hud-pill" href="index.html#finder">Find your healer</a>
+    <button class="hud-btn" id="rotR" aria-label="Turn view right">⟳</button>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" hidden></div>
+
+<!-- character creator -->
+<div class="creator" id="creator" hidden>
+  <p class="eyebrow">You, the Initiate</p>
+  <h2>Who enters the temple?</h2>
+  <div class="opt"><b>Skin</b><div class="swatches" id="skins"></div></div>
+  <div class="opt"><b>Hair</b><div class="chips" id="hairStyles"></div></div>
+  <div class="opt"><b>Hair color</b><div class="swatches" id="hairColors"></div></div>
+  <div class="opt"><b>Robe</b><div class="swatches" id="robes"></div></div>
+  <button class="btn primary big" id="creatorDone">Enter the Temple</button>
+</div>
+
+<!-- talk / riddle sheet -->
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" hidden>
+  <button class="sheet-close" id="sheetClose" aria-label="Close">×</button>
+  <div id="sheetBody"></div>
+</div>
+
+<!-- finale -->
+<div class="finale" id="finale" hidden>
+  <div class="finale-inner">
+    <div class="finale-flame" aria-hidden="true"></div>
+    <p class="eyebrow">The thirteenth seat is restored</p>
+    <h2>The Circle Lives Again</h2>
+    <p>All thirteen healers are awake. They gather around the altar, and the Serpent-Bearer's flame blazes up through the broken stone for the first time in a thousand years.</p>
+    <p class="finale-voice">“You walked the whole temple. You are an Initiate of the Circle now. Go find the healer who sat in your own sky.”</p>
+    <a class="btn primary big" href="index.html#finder">Find My Healer</a>
+    <button class="btn ghost" id="finaleClose">Stay in the temple</button>
+  </div>
+</div>
+
+<noscript><p style="padding:2rem;text-align:center">The temple needs JavaScript to open its doors.</p></noscript>
+<script src="js/data.js"></script>
+<script type="module" src="js/temple.js"></script>
+</body>
+</html>
