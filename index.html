@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Ancient Women's Healing Circle | Her Temple</title>
+<meta name="description" content="An interactive mythic quest: awaken the 13 ancient women healers of the true-sky wheel, restore the broken circle, and discover which healer rules your birth.">
+<meta property="og:title" content="The Ancient Women's Healing Circle">
+<meta property="og:description" content="Awaken the 13 ancient healers of the true-sky wheel and discover which one rules your birth.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0b0820">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%230b0820' stroke='%23e8c46a' stroke-width='6'/%3E%3Cpath d='M50 22c-8 14-14 22-14 32a14 14 0 0 0 28 0c0-10-6-18-14-32z' fill='%23e8c46a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<canvas id="stars" aria-hidden="true"></canvas>
+
+<header class="topbar">
+  <button class="brand" data-go="intro" aria-label="Back to the beginning">Her&nbsp;Temple</button>
+  <nav>
+    <button class="tab" data-go="quest">The Circle</button>
+    <button class="tab" data-go="finder">Your Healer</button>
+  </nav>
+</header>
+
+<main>
+  <!-- INTRO -->
+  <section id="intro" class="screen active">
+    <p class="eyebrow">An initiation in 13 seats</p>
+    <h1>The Ancient Women's<br>Healing Circle</h1>
+    <div class="intro-art" aria-hidden="true">
+      <svg viewBox="-100 -100 200 200"><g id="introWheel"></g></svg>
+    </div>
+    <div class="story">
+      <p>Long before the twelve, there were <strong>thirteen</strong>.</p>
+      <p>Thirteen women healers sat in a circle beneath the true sky. Each kept one constellation, one house and one healing art. Lilith, Eve and Medusa sat among them. At the center burned the flame of the Serpent-Bearer.</p>
+      <p>Then the circle was broken. Its stones were scattered, its healers fell into stone sleep, and the world forgot there had ever been a thirteenth seat.</p>
+      <p>You have found the ruins. Decode each stone to wake the healers, gather their relics and relight the center flame.</p>
+    </div>
+    <button class="btn primary big" id="beginBtn">Enter the Ruins</button>
+    <button class="btn ghost" data-go="finder">Or find your healer first →</button>
+  </section>
+
+  <!-- QUEST -->
+  <section id="quest" class="screen">
+    <div class="quest-head">
+      <p class="eyebrow" id="progressLabel">0 of 13 healers awakened</p>
+      <div class="progress"><span id="progressBar"></span></div>
+    </div>
+    <div class="wheel-wrap">
+      <svg id="wheel" viewBox="-500 -500 1000 1000" role="group" aria-label="The 13-seat healing wheel"></svg>
+    </div>
+    <p class="hint" id="questHint">Tap a dark seat to read its stone.</p>
+    <div class="relics" id="relics" aria-label="Relics gathered"></div>
+    <div class="quest-foot">
+      <button class="btn ghost small" id="resetBtn">Begin again</button>
+    </div>
+  </section>
+
+  <!-- FINDER -->
+  <section id="finder" class="screen">
+    <p class="eyebrow">Personal alignment</p>
+    <h2>Which healer rules your birth?</h2>
+    <p class="lede">Enter your birth date to find the healers of your true-sky <strong>Sun</strong> and <strong>Moon</strong>.</p>
+    <form id="birthForm" class="birth-form">
+      <label for="birthDate">Birth date</label>
+      <input type="date" id="birthDate" required min="1900-01-01" max="2100-12-31">
+      <button class="btn primary big" type="submit">Reveal My Healer</button>
+    </form>
+    <div id="results" class="results" hidden></div>
+  </section>
+</main>
+
+<footer class="footer">
+  <a class="btn gold-outline" href="#" data-chart>Generate your free 13-sign, 13-house chart at starchart13.com</a>
+  <p>Built on the 13-sign, 13-house true-sky wheel. Sign dates follow the constellations' real positions in the sky.</p>
+</footer>
+
+<!-- SEAT SHEET -->
+<div class="sheet-backdrop" id="sheetBackdrop" hidden></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" hidden>
+  <button class="sheet-close" id="sheetClose" aria-label="Close">×</button>
+  <div id="sheetBody"></div>
+</div>
+
+<!-- FINALE -->
+<div class="finale" id="finale" hidden>
+  <div class="finale-inner">
+    <div class="finale-flame" aria-hidden="true"></div>
+    <p class="eyebrow">The thirteenth seat is restored</p>
+    <h2>The Circle Lives Again</h2>
+    <p>All thirteen healers are awake. At the center, the Serpent-Bearer's flame blazes up through the broken stone, and the wheel turns for the first time in a thousand years.</p>
+    <p class="finale-voice">“You walked the whole wheel. You are an Initiate of the Circle now. Go find the healer who sat in your own sky.”</p>
+    <button class="btn primary big" data-go="finder" id="finaleBtn">Find My Healer</button>
+    <button class="btn ghost" id="finaleClose">Gaze at the wheel</button>
+  </div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/astro.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
